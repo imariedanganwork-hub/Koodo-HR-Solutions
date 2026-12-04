@@ -1,0 +1,118 @@
+const rows         = document.getElementById("rows");
+const statTotal    = document.getElementById("stat-total");
+const statActive   = document.getElementById("stat-active");
+const statLeave    = document.getElementById("stat-leave");
+const statDepts    = document.getElementById("stat-depts");
+const countLabel   = document.getElementById("count");
+const deptSelect   = document.getElementById("dept-filter");
+const statusSelect = document.getElementById("status-filter");
+const searchInput  = document.getElementById("search");
+
+const statuses     = ["Active", "Active", "On Leave", "Inactive"];
+let employees      = [];
+
+async function loadEmployees() {
+
+  rows.innerHTML =
+    '<tr><td colspan="7" class="state">Loading employees…</td></tr>';
+
+  try {
+    const res = await fetch("https://dummyjson.com/users?limit=10");
+    if (!res.ok) throw new Error("Request failed: " + res.status);
+    const data = await res.json();
+
+    employees = data.users.map(u => ({
+      id: String(u.id).padStart(3, "0"),
+      name: u.firstName + " " + u.lastName,
+      department: u.company.department,
+      position: u.company.title,
+      email: u.email,
+      phone: u.phone,
+      status: statuses[u.id % statuses.length]
+    }));
+
+    fillDepartmentFilter();
+    fillStatusFilter();
+    updateStats();
+    render();
+
+  } catch (err) {
+    console.error(err);
+    rows.innerHTML =
+  '<tr><td colspan="7" class="state">Could not load employees. Please try again.</td></tr>';
+  }
+}
+
+function updateStats() {
+  const counts = employees.reduce((totals, e) => {
+    totals[e.status] = (totals[e.status] || 0) + 1;
+    return totals;
+  }, {});
+
+  statTotal.textContent  = employees.length;
+  statActive.textContent = counts["Active"] || 0;
+  statLeave.textContent  = counts["On Leave"] || 0;
+  statDepts.textContent  = new Set(employees.map(e => e.department)).size;
+}
+
+function updateCount(shown) {
+  countLabel.textContent = `${shown.length} of ${employees.length} employees`;
+}
+
+function fillDepartmentFilter() {
+  const depts = [...new Set(employees.map(e => e.department))].sort();
+
+  deptSelect.innerHTML =
+    '<option value="">All Departments</option>' +
+    depts.map(d => `<option value="${d}">${d}</option>`).join("");
+}
+
+function fillStatusFilter() {
+  const list = [...new Set(employees.map(e => e.status))].sort();
+
+  statusSelect.innerHTML =
+    '<option value="">All Status</option>' +
+    list.map(s => `<option value="${s}">${s}</option>`).join("");
+}
+
+function render(list = employees) {
+  rows.innerHTML = list.map(e => `
+    <tr>
+      <td class="name">${e.name}</td>
+      <td class="strong">${e.id}</td>
+      <td class="strong">${e.department}</td>
+      <td class="strong">${e.position}</td>
+      <td>${e.email}<br>${e.phone}</td>
+      <td class="strong">${e.status}</td>
+      <td>
+        <div class="actions">
+          <button aria-label="View ${e.name}"><img src="images/eye.svg" alt="" width="18" height="18"></button>
+          <button aria-label="Edit ${e.name}"><img src="images/edit.svg" alt="" width="18" height="18"></button>
+          <button aria-label="Delete ${e.name}"><img src="images/trash.svg" alt="" width="18" height="18"></button>
+        </div>
+      </td>
+    </tr>
+  `).join("");
+
+  updateCount(list);
+}
+
+function applyFilters() {
+  const dept   = deptSelect.value;
+  const status = statusSelect.value;
+  const term   = searchInput.value.trim().toLowerCase();
+
+  const list = employees.filter(e =>
+    (!dept   || e.department === dept) &&
+    (!status || e.status === status) &&
+    (!term   || (e.name + " " + e.email + " " + e.position).toLowerCase().includes(term))
+  );
+  render(list);
+}
+
+deptSelect.addEventListener("change", applyFilters);
+statusSelect.addEventListener("change", applyFilters);
+searchInput.addEventListener("input", applyFilters); 
+
+loadEmployees();
+
