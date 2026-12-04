@@ -1,6 +1,8 @@
 # Koodo HR Solutions: Employee Management
 A responsive employee management page for an HR company. It loads employee data from an external API and lets users search and filter the directory. Designed in Figma and built with HTML, CSS and JavaScript.
 
+<img width="1728" height="877" alt="Employees" src="https://github.com/user-attachments/assets/0dcb05b3-bbfe-4bc1-96a0-20d20e13c1e5" />
+
 ## Features
 
 - Employee directory loaded from an external API
