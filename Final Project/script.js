@@ -7,15 +7,16 @@ const countLabel   = document.getElementById("count");
 const deptSelect   = document.getElementById("dept-filter");
 const statusSelect = document.getElementById("status-filter");
 const searchInput  = document.getElementById("search");
-const addBtn      = document.getElementById("add-btn");
-const dialog      = document.getElementById("employee-dialog");
-const form        = document.getElementById("employee-form");
-const dialogTitle = document.getElementById("dialog-title");
-const submitBtn   = document.getElementById("submit-btn");
-const cancelBtn   = document.getElementById("cancel-btn");
+const addBtn       = document.getElementById("add-btn");
+const dialog       = document.getElementById("employee-dialog");
+const form         = document.getElementById("employee-form");
+const dialogTitle  = document.getElementById("dialog-title");
+const submitBtn    = document.getElementById("submit-btn");
+const cancelBtn    = document.getElementById("cancel-btn");
 
 const statuses     = ["Active", "Active", "On Leave", "Inactive"];
 let employees      = [];
+let editingId      = null;      // null = adding a new employee, otherwise the id being edited
 
 async function loadEmployees() {
 
@@ -155,9 +156,31 @@ function fillFormDepartments() {
     depts.map(d => `<option value="${d}">${d}</option>`).join("");
 }
 
-function openForm() {
-  form.reset();                       // clear old values
-  dialog.showModal();                 // show the popup
+function openForm(employee) {
+  form.reset();
+  editingId = employee ? employee.id : null;
+  dialogTitle.textContent = employee ? "Edit Employee" : "Add New Employee";
+  submitBtn.textContent   = employee ? "Save Changes" : "Add Employee";
+
+  if (employee) {
+    const [first, ...rest] = employee.name.split(" ");        // "Emily Johnson" → "Emily", ["Johnson"]
+    const [code, ...number] = employee.phone.split(" ");      // "+81 965-431" → "+81", ["965-431"]
+
+    if (![...form.elements.code.options].some(o => o.value === code)) {
+      form.elements.code.add(new Option(code, code));         // add the code if the list lacks it
+    }
+
+    form.elements.first.value      = first;
+    form.elements.last.value       = rest.join(" ");
+    form.elements.email.value      = employee.email;
+    form.elements.code.value       = code;
+    form.elements.phone.value      = number.join(" ");
+    form.elements.department.value = employee.department;
+    form.elements.position.value   = employee.position;
+    form.elements.salary.value     = employee.salary;
+  }
+
+  dialog.showModal();
 }
 
 function nextId() {
