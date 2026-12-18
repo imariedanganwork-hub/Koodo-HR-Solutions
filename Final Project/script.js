@@ -188,7 +188,7 @@ function nextId() {
   return String(biggest + 1).padStart(3, "0");
 }
 
-addBtn.addEventListener("click", openForm);
+addBtn.addEventListener("click", () => openForm());
 cancelBtn.addEventListener("click", () => dialog.close());
 
 form.addEventListener("submit", function (event) {
