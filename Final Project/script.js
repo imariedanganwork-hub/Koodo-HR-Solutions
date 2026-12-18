@@ -137,6 +137,8 @@ rows.addEventListener("click", function (event) {
   const action = button.dataset.action;   // "view", "edit" or "delete"
 
   if (action === "delete") deleteEmployee(id);
+  if (action === "edit")   openForm(employees.find(e => e.id === id));
+  
 });
 
 //delete-employee
@@ -192,18 +194,27 @@ addBtn.addEventListener("click", () => openForm());
 cancelBtn.addEventListener("click", () => dialog.close());
 
 form.addEventListener("submit", function (event) {
-  event.preventDefault();             // stop the page from reloading
+  event.preventDefault();
 
-  const newEmployee = {
-    id: nextId(),
+  const data = {
     name: form.elements.first.value.trim() + " " + form.elements.last.value.trim(),
     email: form.elements.email.value.trim(),
     phone: form.elements.code.value + " " + form.elements.phone.value.trim(),
     department: form.elements.department.value,
     position: form.elements.position.value.trim(),
-    salary: Number(form.elements.salary.value),
-    status: "Active"
+    salary: Number(form.elements.salary.value)
   };
+
+  if (editingId) {
+    const employee = employees.find(e => e.id === editingId);
+    Object.assign(employee, data);                           // UPDATE: overwrite those fields
+  } else {
+    employees.unshift({ id: nextId(), status: "Active", ...data });   // CREATE
+  }
+
+  dialog.close();
+  refresh();
+});
 
   employees.unshift(newEmployee);     // add to the START of the array
   dialog.close();
