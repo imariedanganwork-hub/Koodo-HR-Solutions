@@ -13,6 +13,9 @@ const form         = document.getElementById("employee-form");
 const dialogTitle  = document.getElementById("dialog-title");
 const submitBtn    = document.getElementById("submit-btn");
 const cancelBtn    = document.getElementById("cancel-btn");
+const viewDialog   = document.getElementById("view-dialog");
+const viewBody     = document.getElementById("view-body");
+const viewClose    = document.getElementById("view-close");
 
 const statuses     = ["Active", "Active", "On Leave", "Inactive"];
 let employees      = [];
@@ -129,7 +132,8 @@ deptSelect.addEventListener("change", applyFilters);
 statusSelect.addEventListener("change", applyFilters);
 searchInput.addEventListener("input", applyFilters); 
 
-rows.addEventListener("click", function (event) {
+//table's click listener
+rows.addEventListener("click", function (event) { 
   const button = event.target.closest("button[data-action]");
   if (!button) return;                    // the click wasn't on one of our buttons
 
@@ -138,6 +142,7 @@ rows.addEventListener("click", function (event) {
 
   if (action === "delete") deleteEmployee(id);
   if (action === "edit")   openForm(employees.find(e => e.id === id));
+  if (action === "view") openView(employees.find(e => e.id === id));
   
 });
 
@@ -158,6 +163,7 @@ function fillFormDepartments() {
     depts.map(d => `<option value="${d}">${d}</option>`).join("");
 }
 
+//edit-employee
 function openForm(employee) {
   form.reset();
   editingId = employee ? employee.id : null;
@@ -184,6 +190,27 @@ function openForm(employee) {
 
   dialog.showModal();
 }
+
+//read-employee
+function openView(employee) {
+  const details = {
+    "Name": employee.name,
+    "ID Number": employee.id,
+    "Email": employee.email,
+    "Phone": employee.phone,
+    "Department": employee.department,
+    "Position": employee.position,
+    "Status": employee.status
+  };
+
+  viewBody.innerHTML = Object.entries(details)
+    .map(([label, value]) => `<dt>${label}</dt><dd>${value}</dd>`)
+    .join("");
+
+  viewDialog.showModal();
+}
+
+viewClose.addEventListener("click", () => viewDialog.close());
 
 function nextId() {
   const biggest = Math.max(0, ...employees.map(e => Number(e.id)));
