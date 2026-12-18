@@ -86,9 +86,9 @@ function render(list = employees) {
       <td class="strong">${e.status}</td>
       <td>
         <div class="actions">
-          <button aria-label="View ${e.name}"><img src="images/eye.svg" alt="" width="18" height="18"></button>
-          <button aria-label="Edit ${e.name}"><img src="images/edit.svg" alt="" width="18" height="18"></button>
-          <button aria-label="Delete ${e.name}"><img src="images/trash.svg" alt="" width="18" height="18"></button>
+          <button data-action="view" data-id="${e.id}" aria-label="View ${e.name}"><img src="images/eye.svg" alt="" width="18" height="18"></button>
+          <button data-action="edit" data-id="${e.id}" aria-label="Edit ${e.name}"><img src="images/edit.svg" alt="" width="18" height="18"></button>
+          <button data-action="delete" data-id="${e.id}" aria-label="Delete ${e.name}"><img src="images/trash.svg" alt="" width="18" height="18"></button>
         </div>
       </td>
     </tr>
