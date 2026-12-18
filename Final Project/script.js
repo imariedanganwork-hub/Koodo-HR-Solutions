@@ -121,5 +121,23 @@ deptSelect.addEventListener("change", applyFilters);
 statusSelect.addEventListener("change", applyFilters);
 searchInput.addEventListener("input", applyFilters); 
 
+rows.addEventListener("click", function (event) {
+  const button = event.target.closest("button[data-action]");
+  if (!button) return;                    // the click wasn't on one of our buttons
+
+  const id = button.dataset.id;           // for example "004"
+  const action = button.dataset.action;   // "view", "edit" or "delete"
+
+  if (action === "delete") deleteEmployee(id);
+});
+
+function deleteEmployee(id) {
+  const employee = employees.find(e => e.id === id);
+  if (!confirm("Delete " + employee.name + "?")) return;   // user pressed Cancel
+
+  employees = employees.filter(e => e.id !== id);
+  refresh();
+}
+
 loadEmployees();
 
