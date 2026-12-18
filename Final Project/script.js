@@ -216,10 +216,5 @@ form.addEventListener("submit", function (event) {
   refresh();
 });
 
-  employees.unshift(newEmployee);     // add to the START of the array
-  dialog.close();
-  refresh();
-});
-
 loadEmployees();
 
