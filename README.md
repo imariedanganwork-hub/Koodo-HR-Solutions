@@ -30,10 +30,7 @@ id for demonstration purposes.
 
 ## How to run
 
-1. Clone the repository:
-   ```
-   git clone [[https://github.com/your-username/koodo-hr.git](https://github.com/imariedanganwork-hub/final-project-web-dev-redi.git)
-   ```](https://github.com/imariedanganwork-hub/final-project-web-dev-redi.git)
+1. Clone the repository: `git clone https://github.com/imariedanganwork-hub/Koodo-HR-Solutions.git`
 2. Open the folder in VS Code.
 3. Start it with the Live Server extension (right-click `index.html`,
    then "Open with Live Server"), or open `index.html` in your browser.
@@ -73,4 +70,4 @@ koodo-hr/
 
 ## Author
 
-I-Marie Dangan | https://github.com/imariedanganwork-hub/final-project-web-dev-redi.git
+I-Marie Dangan | https://github.com/imariedanganwork-hub/Koodo-HR-Solutions
