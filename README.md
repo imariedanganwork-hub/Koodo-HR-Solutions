@@ -21,11 +21,12 @@ https://www.figma.com/design/f94gSPBQU6kMd0g9ItjU3J/Koodo-HR-Solutions?node-id=0
 - **Update:** edit an employee using the same form, pre-filled with their details
 - **Delete:** remove an employee after a confirmation prompt
 - Summary cards and the "X of Y employees" label update after every change
+- Interactive hover and active/click states for buttons and table rows
 
 ## Technologies
 
 - HTML5
-- CSS3 (variables, flexbox, grid, media queries)
+- CSS3 (variables, flexbox, grid, media queries, pseudo-classes, transitions)
 - JavaScript (async/await, fetch, array methods)
 - Git and GitHub
 - Figma (design)
@@ -71,7 +72,9 @@ koodo-hr/
 
 ## What I learned
 
-- How async/await works, turning a Figma design into responsive CSS.
+- How `async`/`await` works with external APIs and error handling
+- Turning a Figma design into responsive CSS with clear interactive feedback (hover and click states)
+- Building full CRUD operations (Create, Read, Update, Delete) in memory using JavaScript array methods, `<dialog>` forms, and event delegation
 
 ## Future improvements
 
