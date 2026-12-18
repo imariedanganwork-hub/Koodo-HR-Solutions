@@ -5,7 +5,8 @@ https://www.figma.com/design/f94gSPBQU6kMd0g9ItjU3J/Koodo-HR-Solutions?node-id=0
 
 <img width="1728" height="877" alt="Employees" src="https://github.com/user-attachments/assets/0dcb05b3-bbfe-4bc1-96a0-20d20e13c1e5" />
 
-![Add Employee form](images/AddEmployee.png)
+<img width="1736" height="881" alt="AddEmployee" src="https://github.com/user-attachments/assets/998c4ecd-b630-46af-80ba-296f2500ff75" />
+
 
 ## Features
 
