@@ -33,8 +33,10 @@ async function loadEmployees() {
 
     fillDepartmentFilter();
     fillStatusFilter();
-    updateStats();
-    render();
+    refresh();
+    // Instead of repeating updateStats & applyFilters after every change,
+    // you write refresh() once and call it from deleteEmployee,
+    // the submit listener and loadEmployees.
 
   } catch (err) {
     console.error(err);
@@ -108,6 +110,11 @@ function applyFilters() {
     (!term   || (e.name + " " + e.email + " " + e.position).toLowerCase().includes(term))
   );
   render(list);
+}
+
+function refresh() {
+  updateStats();     // recount the cards
+  applyFilters();    // redraw the table (keeps the current filters)
 }
 
 deptSelect.addEventListener("change", applyFilters);
