@@ -7,6 +7,12 @@ const countLabel   = document.getElementById("count");
 const deptSelect   = document.getElementById("dept-filter");
 const statusSelect = document.getElementById("status-filter");
 const searchInput  = document.getElementById("search");
+const addBtn      = document.getElementById("add-btn");
+const dialog      = document.getElementById("employee-dialog");
+const form        = document.getElementById("employee-form");
+const dialogTitle = document.getElementById("dialog-title");
+const submitBtn   = document.getElementById("submit-btn");
+const cancelBtn   = document.getElementById("cancel-btn");
 
 const statuses     = ["Active", "Active", "On Leave", "Inactive"];
 let employees      = [];
@@ -32,6 +38,7 @@ async function loadEmployees() {
     }));
 
     fillDepartmentFilter();
+    fillFormDepartments();
     fillStatusFilter();
     refresh();
     // Instead of repeating updateStats & applyFilters after every change,
@@ -131,6 +138,7 @@ rows.addEventListener("click", function (event) {
   if (action === "delete") deleteEmployee(id);
 });
 
+//delete-employee
 function deleteEmployee(id) {
   const employee = employees.find(e => e.id === id);
   if (!confirm("Delete " + employee.name + "?")) return;   // user pressed Cancel
@@ -138,6 +146,46 @@ function deleteEmployee(id) {
   employees = employees.filter(e => e.id !== id);
   refresh();
 }
+
+// Fill the form's Department dropdown from the data (call it in loadEmployees)
+function fillFormDepartments() {
+  const depts = [...new Set(employees.map(e => e.department))].sort();
+  form.elements.department.innerHTML =
+    '<option value="" disabled selected>Select Department</option>' +
+    depts.map(d => `<option value="${d}">${d}</option>`).join("");
+}
+
+function openForm() {
+  form.reset();                       // clear old values
+  dialog.showModal();                 // show the popup
+}
+
+function nextId() {
+  const biggest = Math.max(0, ...employees.map(e => Number(e.id)));
+  return String(biggest + 1).padStart(3, "0");
+}
+
+addBtn.addEventListener("click", openForm);
+cancelBtn.addEventListener("click", () => dialog.close());
+
+form.addEventListener("submit", function (event) {
+  event.preventDefault();             // stop the page from reloading
+
+  const newEmployee = {
+    id: nextId(),
+    name: form.elements.first.value.trim() + " " + form.elements.last.value.trim(),
+    email: form.elements.email.value.trim(),
+    phone: form.elements.code.value + " " + form.elements.phone.value.trim(),
+    department: form.elements.department.value,
+    position: form.elements.position.value.trim(),
+    salary: Number(form.elements.salary.value),
+    status: "Active"
+  };
+
+  employees.unshift(newEmployee);     // add to the START of the array
+  dialog.close();
+  refresh();
+});
 
 loadEmployees();
 
