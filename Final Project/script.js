@@ -99,9 +99,20 @@ function render(list = employees) {
       <td class="strong">${e.status}</td>
       <td>
         <div class="actions">
-          <button data-action="view" data-id="${e.id}" aria-label="View ${e.name}"><img src="images/eye.svg" alt="" width="18" height="18"></button>
-          <button data-action="edit" data-id="${e.id}" aria-label="Edit ${e.name}"><img src="images/edit.svg" alt="" width="18" height="18"></button>
-          <button data-action="delete" data-id="${e.id}" aria-label="Delete ${e.name}"><img src="images/trash.svg" alt="" width="18" height="18"></button>
+          <button data-action="view" data-id="${e.id}" aria-label="View ${e.name}">
+          <img class="icon-normal" src="images/eye.svg" alt="" width="18" height="18">
+          <img class="icon-hover" src="images/eye-blue.svg" alt="" width="18" height="18">
+          </button>
+          
+          <button data-action="edit" data-id="${e.id}" aria-label="Edit ${e.name}">
+          <img class="icon-normal" src="images/edit.svg" alt="" width="18" height="18">
+          <img class="icon-hover" src="images/edit-green.svg" alt="" width="18" height="18">
+          </button>
+          
+          <button data-action="delete" data-id="${e.id}" aria-label="Delete ${e.name}">
+          <img class="icon-normal" src="images/trash.svg" alt="" width="18" height="18">
+          <img class="icon-hover" src="images/trash-red.svg" alt="" width="18" height="18">
+          </button>
         </div>
       </td>
     </tr>
@@ -192,6 +203,7 @@ function openForm(employee) {
 }
 
 //read-employee
+
 function openView(employee) {
   const details = {
     "Name": employee.name,

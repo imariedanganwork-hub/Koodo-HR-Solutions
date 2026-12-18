@@ -1,8 +1,20 @@
 :root {
-  --brand: #2a9d8f;
-  --text: #1e293b;
-  --muted: #717184;
-  --bg: #2a9d8f0d;
+  --brand:    #2a9d8f;
+  --text:     #1e293b;
+  --muted:    #717184;
+  --bg:       #2a9d8f0d;
+  --blue:     #005fff;
+  --green:    #00a92a;
+  --red:      #fd0000;
+  /* 5% = hover background, 10% = click background */
+  --brand-5:  #2a9d8f0d;
+  --brand-10: #2a9d8f1a;
+  --blue-5:   #005fff0d;
+  --blue-10:  #005fff1a;
+  --green-5:  #00a92a0d;
+  --green-10: #00a92a1a;
+  --red-5:    #fd00000d;
+  --red-10:   #fd00001a;
 }
 
 body {
@@ -278,14 +290,18 @@ tr:last-child td {
 
 .actions {
   display: flex;
-  gap: 10px;
+  gap: 4px;
 }
 
 .actions button {
   background: none;
   border: 0;
-  padding: 2px;
+  padding: 6px;
+  border-radius: 8px;
   cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: background-color 0.15s;
 }
 
 .state {
@@ -342,6 +358,90 @@ dialog h2 { margin: 0 0 20px; font-size: 28px; }
 #view-body { display: grid; grid-template-columns: 140px 1fr; gap: 12px 16px; margin: 0; }
 #view-body dt { color: var(--muted); }
 #view-body dd { margin: 0; font-weight: 600; }
+
+/* ---------- Hover and click states ---------- */
+
+/* Menu */
+nav a {
+  transition: background-color 0.15s, color 0.15s;
+}
+nav a:hover {
+  color: var(--text);
+  background-color: var(--brand-5);
+}
+nav a:active {
+  background-color: var(--brand-10);
+}
+
+/* Employee / Admin toggle (not the selected one) */
+.role-toggle button:not(.selected):hover {
+  color: var(--text);
+  background-color: var(--brand-5);
+}
+.role-toggle button:not(.selected):active {
+  background-color: var(--brand-10);
+}
+
+/* Table rows */
+tbody tr {
+  transition: background-color 0.15s;
+}
+tbody tr:hover {
+  background-color: var(--brand-5);
+}
+tbody tr:active {
+  background-color: var(--brand-10);
+}
+
+/* Table buttons: view = blue, edit = green, delete = red */
+.actions .icon-hover {
+  display: none;
+}
+
+.actions button:hover .icon-normal,
+.actions button:active .icon-normal,
+.actions button:focus-visible .icon-normal {
+  display: none;
+}
+
+.actions button:hover .icon-hover,
+.actions button:active .icon-hover,
+.actions button:focus-visible .icon-hover {
+  display: block;
+}
+
+/* Main button (Add Employee, Save): same color, only the opacity changes */
+.btn-primary {
+  transition: opacity 0.15s;
+}
+.btn-primary:hover  { opacity: 0.9; }
+.btn-primary:active { opacity: 0.8; }
+
+/* Outline button (Cancel, Close) */
+.btn-outline {
+  transition: background-color 0.15s;
+}
+.btn-outline:hover  { background-color: var(--brand-5); }
+.btn-outline:active { background-color: var(--brand-10); }
+
+/* Export button and dropdowns */
+.btn-ghost:hover,
+select:hover {
+  background-color: var(--brand-10);
+}
+.btn-ghost:active {
+  background-color: var(--brand-10);
+  border-color: var(--brand);
+}
+
+/* Keyboard users: a visible outline when tabbing */
+a:focus-visible,
+button:focus-visible,
+select:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
 
 @media (max-width: 1000px) {
   
