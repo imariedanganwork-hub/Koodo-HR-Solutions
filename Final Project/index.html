@@ -151,6 +151,58 @@
 </section>
 
 </main>
-  <script src="script.js"></script>
+
+<dialog id="employee-dialog">
+  <form id="employee-form">
+    <h2 id="dialog-title">Add New Employee</h2>
+
+    <div class="field">
+      <label for="first">Full Name</label>
+      <div class="row">
+        <input id="first" name="first" placeholder="First name" required>
+        <input name="last" placeholder="Last name" aria-label="Last name" required>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="email">Email Address</label>
+      <input id="email" name="email" type="email" placeholder="your.email@here.com" required>
+    </div>
+
+    <div class="field">
+      <label for="phone">Mobile Number</label>
+      <div class="row">
+        <select name="code" aria-label="Country code">
+          <option>+370</option><option>+49</option><option>+1</option><option>+44</option>
+        </select>
+        <input id="phone" name="phone" type="tel" placeholder="000-000-0000" required>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="department">Department</label>
+      <select id="department" name="department" required>
+        <option value="" disabled selected>Select Department</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="position">Position</label>
+      <input id="position" name="position" placeholder="Your job role" required>
+    </div>
+
+    <div class="field">
+      <label for="salary">Salary (monthly)</label>
+      <input id="salary" name="salary" type="number" min="0" placeholder="0" required>
+    </div>
+
+    <div class="form-actions">
+      <button type="button" class="btn-outline" id="cancel-btn">Cancel</button>
+      <button type="submit" class="btn-primary" id="submit-btn">Add Employee</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="script.js"></script>
 </body>
 </html>
