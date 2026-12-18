@@ -5,6 +5,8 @@ https://www.figma.com/design/f94gSPBQU6kMd0g9ItjU3J/Koodo-HR-Solutions?node-id=0
 
 <img width="1728" height="877" alt="Employees" src="https://github.com/user-attachments/assets/0dcb05b3-bbfe-4bc1-96a0-20d20e13c1e5" />
 
+![Add Employee form](images/AddEmployee.png)
+
 ## Features
 
 - Employee directory loaded from an external API
@@ -13,6 +15,11 @@ https://www.figma.com/design/f94gSPBQU6kMd0g9ItjU3J/Koodo-HR-Solutions?node-id=0
 - Department and status filters that work together with the search
 - Loading state while data is fetched, and an error message if the request fails
 - Responsive layout for desktop, tablet and mobile
+- **Create:** add a new employee with a validated form (name, email, phone, department, position, salary)
+- **Read:** view an employee's full details in a popup
+- **Update:** edit an employee using the same form, pre-filled with their details
+- **Delete:** remove an employee after a confirmation prompt
+- Summary cards and the "X of Y employees" label update after every change
 
 ## Technologies
 
@@ -56,6 +63,10 @@ koodo-hr/
 | DOM manipulation | Rendering table rows, updating the summary cards |
 | Event handling | Search input and filter dropdowns |
 | Error handling | `try`/`catch` and a loading state for API requests |
+| Forms and validation | `<dialog>` form with `required` and `type="email"`, read with `FormData`/`form.elements` |
+| CRUD operations | `unshift` (create), `find` + `Object.assign` (update), `filter` (delete) |
+| Event delegation | One click listener on the table body for the view, edit and delete buttons |
+| Custom data attributes | `data-action` and `data-id` on the action buttons |
 
 ## What I learned
 
@@ -63,10 +74,15 @@ koodo-hr/
 
 ## Future improvements
 
+- Save changes with localStorage or a backend, so they survive a page refresh
 - Sorting by column
-- Saving changes with localStorage
-- Add, edit and delete employees
 - Pagination
+- Advanced form validation (for example phone number format)
+
+## Known limitations
+
+- Changes (add, edit, delete) are kept in memory only. Refreshing the page reloads the original 10 employees from the API.
+- The API has no status or salary, so these are generated for demonstration. New employees start as "Active".
 
 ## Author
 
